@@ -43,18 +43,23 @@ async fn main() {
         },
         MaterialParams {
             textures: vec!["frame".to_string()],
-            uniforms: vec![UniformDesc::new("grid", UniformType::Float2)],
+            uniforms: vec![
+                UniformDesc::new("grid", UniformType::Float2),
+                UniformDesc::new("zoom", UniformType::Float1),
+            ],
             ..Default::default()
         },
     )
     .unwrap();
 
+    let mut zoom: f32 = 1.0;
     let mut image = Image::gen_image_color(WIDTH as u16, HEIGHT as u16, BLACK);
     let texture = Texture2D::from_image(&image);
 
     texture.set_filter(FilterMode::Nearest);
     material.set_texture("frame", texture.clone());
     material.set_uniform("grid", vec2(WIDTH as f32, HEIGHT as f32));
+    material.set_uniform("zoom", zoom);
 
     let frames: Vec<&[u8]> = VIDEO.chunks(FRAME_SIZE / 8).collect();
     let mut current_frame: usize = 0;
@@ -63,25 +68,15 @@ async fn main() {
     let target_dt = 1.0 / target_fps;
     let mut last = get_time();
 
-    let mut zoom: f32 = 1.0;
-
     loop {
         clear_background(BLACK);
 
         let (_, wheel_y) = mouse_wheel();
         if wheel_y != 0.0 {
-            zoom *= 1.0 + wheel_y.signum() * 0.1;
-            zoom = zoom.clamp(0.1, 20.0);
+            zoom *= 1.0 + wheel_y.signum() * -0.1;
+            zoom = zoom.clamp(0.0001, 1.0);
+            material.set_uniform("zoom", zoom);
         }
-
-        set_camera(&Camera2D {
-            target: vec2(WIN_WIDTH as f32 / 2.0, WIN_HEIGHT as f32 / 2.0),
-            zoom: vec2(
-                2.0 / WIN_WIDTH as f32 * zoom,
-                2.0 / WIN_HEIGHT as f32 * zoom,
-            ),
-            ..Default::default()
-        });
 
         gl_use_material(&material);
         draw_rectangle(0.0, 0.0, screen_width(), screen_height(), WHITE);
