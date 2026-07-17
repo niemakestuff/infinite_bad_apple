@@ -1,10 +1,21 @@
 use macroquad::prelude::*;
 
+static DOWNSCALE: i32 = 6;
+
+const _: () = {
+    assert!(480 % DOWNSCALE == 0, "DOWNSCALE must divide 480 evenly");
+    assert!(360 % DOWNSCALE == 0, "DOWNSCALE must divide 360 evenly");
+    assert!(
+        (480 / DOWNSCALE) * (360 / DOWNSCALE) % 8 == 0,
+        "scaled frame_size must be divisible by 8 (else frames aren't byte-aligned)"
+    );
+};
+
 static VIDEO: &[u8] = include_bytes!("../../video_compress/bad_apple_compressed.bin");
-static WIDTH: i32 = 480;
-static HEIGHT: i32 = 360;
+static WIDTH: i32 = 480 / DOWNSCALE;
+static HEIGHT: i32 = 360 / DOWNSCALE;
 static FRAME_SIZE: usize = (WIDTH * HEIGHT) as usize;
-static WIN_SCALE: i32 = 2;
+static WIN_SCALE: i32 = DOWNSCALE * 2;
 static WIN_WIDTH: i32 = WIDTH * WIN_SCALE;
 static WIN_HEIGHT: i32 = HEIGHT * WIN_SCALE;
 
