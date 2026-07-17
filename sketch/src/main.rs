@@ -44,7 +44,8 @@ async fn main() {
         MaterialParams {
             textures: vec!["frame".to_string()],
             uniforms: vec![
-                UniformDesc::new("grid_size", UniformType::Float2),
+                UniformDesc::new("grid_dim", UniformType::Float2),
+                UniformDesc::new("cell_size", UniformType::Float2),
                 UniformDesc::new("zoom", UniformType::Float1),
             ],
             ..Default::default()
@@ -58,7 +59,11 @@ async fn main() {
 
     texture.set_filter(FilterMode::Nearest);
     material.set_texture("frame", texture.clone());
-    material.set_uniform("grid_size", vec2(WIDTH as f32, HEIGHT as f32));
+    material.set_uniform("grid_dim", vec2(WIDTH as f32, HEIGHT as f32));
+    material.set_uniform(
+        "cell_size",
+        vec2((WIN_WIDTH / WIDTH) as f32, (WIN_HEIGHT / HEIGHT) as f32),
+    );
     material.set_uniform("zoom", zoom);
 
     let frames: Vec<&[u8]> = VIDEO.chunks(FRAME_SIZE / 8).collect();
