@@ -47,8 +47,26 @@ async fn main() {
     let target_dt = 1.0 / target_fps;
     let mut last = get_time();
 
+    let mut zoom: f32 = 1.0;
+
     loop {
         clear_background(BLACK);
+
+        let (_, wheel_y) = mouse_wheel();
+        if wheel_y != 0.0 {
+            zoom *= 1.0 + wheel_y.signum() * 0.1;
+            zoom = zoom.clamp(0.1, 20.0);
+        }
+
+        set_camera(&Camera2D {
+            target: vec2(WIN_WIDTH as f32 / 2.0, WIN_HEIGHT as f32 / 2.0),
+            zoom: vec2(
+                2.0 / WIN_WIDTH as f32 * zoom,
+                2.0 / WIN_HEIGHT as f32 * zoom,
+            ),
+            ..Default::default()
+        });
+
         draw_texture_ex(
             &texture,
             0.0,
