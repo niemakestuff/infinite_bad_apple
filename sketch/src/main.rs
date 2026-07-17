@@ -36,6 +36,15 @@ fn get_bit(bytes: &[u8], bit_index: usize) -> bool {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    let material = load_material(
+        ShaderSource::Glsl {
+            vertex: include_str!("shaders/fractal.vert"),
+            fragment: include_str!("shaders/fractal.frag"),
+        },
+        MaterialParams::default(),
+    )
+    .unwrap();
+
     let mut image = Image::gen_image_color(WIDTH as u16, HEIGHT as u16, BLACK);
     let texture = Texture2D::from_image(&image);
     texture.set_filter(FilterMode::Nearest);
@@ -67,16 +76,9 @@ async fn main() {
             ..Default::default()
         });
 
-        draw_texture_ex(
-            &texture,
-            0.0,
-            0.0,
-            WHITE,
-            DrawTextureParams {
-                dest_size: Some(vec2(WIN_WIDTH as f32, WIN_HEIGHT as f32)),
-                ..Default::default()
-            },
-        );
+        gl_use_material(&material);
+        draw_rectangle(0.0, 0.0, screen_width(), screen_height(), WHITE);
+        gl_use_default_material();
 
         let now = get_time();
         if now - last < target_dt {
