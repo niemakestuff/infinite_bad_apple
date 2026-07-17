@@ -41,13 +41,20 @@ async fn main() {
             vertex: include_str!("shaders/fractal.vert"),
             fragment: include_str!("shaders/fractal.frag"),
         },
-        MaterialParams::default(),
+        MaterialParams {
+            textures: vec!["frame".to_string()],
+            uniforms: vec![UniformDesc::new("grid", UniformType::Float2)],
+            ..Default::default()
+        },
     )
     .unwrap();
 
     let mut image = Image::gen_image_color(WIDTH as u16, HEIGHT as u16, BLACK);
     let texture = Texture2D::from_image(&image);
+
     texture.set_filter(FilterMode::Nearest);
+    material.set_texture("frame", texture.clone());
+    material.set_uniform("grid", vec2(WIDTH as f32, HEIGHT as f32));
 
     let frames: Vec<&[u8]> = VIDEO.chunks(FRAME_SIZE / 8).collect();
     let mut current_frame: usize = 0;
