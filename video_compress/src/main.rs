@@ -19,7 +19,7 @@ static COLOR_THRESHOLD: u8 = 127;
 
 fn main() {
     let source = "bad_apple.mp4";
-    let frame_size = WIDTH * HEIGHT;
+    let frame_size = (WIDTH / DOWNSCALE as usize) * (HEIGHT / DOWNSCALE as usize);
     let mut decoder = Command::new("ffmpeg")
         .args([
             "-loglevel",
