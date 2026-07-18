@@ -10,10 +10,22 @@ uniform sampler2D frame; // Black and white, 1:1 aspect ratio
 uniform int frame_size;
 uniform float zoom;
 
-ivec2 get_coords() {
+int ipow(int base, int power) {
+    int r = 1;
+
+    for (int i = 0; i < power; i++) {
+        r *= base;
+    }
+
+    return r;
+}
+
+ivec2 get_coords(int rec_level) {
     vec2 zoomed_uv = (uv - 0.5) / zoom + 0.5;
-    vec2 unnorm_uv = zoomed_uv * float(frame_size);
-    return ivec2(unnorm_uv);
+    int recursed_frame_size = ipow(frame_size, rec_level + 1);
+    vec2 unnorm_uv = zoomed_uv * float(recursed_frame_size);
+    vec2 coords = mod(unnorm_uv, float(frame_size));
+    return ivec2(coords);
 }
 
 vec4 get_texel(ivec2 coords) {
@@ -21,5 +33,5 @@ vec4 get_texel(ivec2 coords) {
 }
 
 void main() {
-    frag_color = get_texel(get_coords());
+    frag_color = get_texel(get_coords(1));
 }
