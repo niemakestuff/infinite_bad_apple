@@ -1,8 +1,9 @@
-#version 100
+#version 300 es
 
-precision mediump float;
+precision highp float;
 
-varying vec2 uv;
+in highp vec2 uv;
+out vec4 frag_color;
 
 uniform sampler2D frame;
 uniform vec2 grid_dim;

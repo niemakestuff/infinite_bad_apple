@@ -1,3 +1,4 @@
+use macroquad::miniquad::conf::{Platform, WebGLVersion};
 use macroquad::prelude::*;
 
 static VIDEO: &[u8] = include_bytes!("../../video_compress/bad_apple_compressed.bin"); // 1:1 aspect ratio
@@ -12,6 +13,10 @@ fn window_conf() -> Conf {
         window_title: "sketch".to_owned(),
         window_width: WIN_WIDTH as i32,
         window_height: WIN_HEIGHT as i32,
+        platform: Platform {
+            webgl_version: WebGLVersion::WebGL2,
+            ..Default::default()
+        },
         ..Default::default()
     }
 }

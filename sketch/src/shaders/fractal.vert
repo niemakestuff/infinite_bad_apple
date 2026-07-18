@@ -1,11 +1,11 @@
-#version 100
+#version 300 es
 
-precision lowp float;
+precision highp float;
 
-attribute vec3 position;
-attribute vec2 texcoord;
+in vec3 position;
+in vec2 texcoord;
 
-varying vec2 uv;
+out highp vec2 uv;
 
 uniform mat4 Model;
 uniform mat4 Projection;
