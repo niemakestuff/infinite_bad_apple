@@ -7,7 +7,17 @@ in vec2 uv;
 out vec4 frag_color;
 
 uniform sampler2D frame; // Black and white, 1:1 aspect ratio
+uniform int frame_size;
+
+ivec2 get_coords() {
+    vec2 unnorm_uv = uv * float(frame_size);
+    return ivec2(unnorm_uv);
+}
+
+vec4 get_texel(ivec2 coords) {
+    return texelFetch(frame, coords, 0);
+}
 
 void main() {
-    frag_color = texture(frame, uv);
+    frag_color = get_texel(get_coords());
 }
