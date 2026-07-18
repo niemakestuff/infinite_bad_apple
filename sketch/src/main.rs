@@ -22,6 +22,28 @@ fn get_bit(bytes: &[u8], bit_index: usize) -> bool {
     (bytes[byte_index] >> bit_offset) & 1 == 1
 }
 
+fn draw_text_with_bg(
+    text: &str,
+    x: f32,
+    y: f32,
+    font_size: f32,
+    text_color: Color,
+    bg_color: Color,
+) {
+    let dims = measure_text(text, None, font_size as u16, 1.0);
+    let pad = 8.0;
+
+    draw_rectangle(
+        x - pad,
+        y - dims.offset_y - pad,
+        dims.width + pad * 2.0,
+        dims.height + pad * 2.0,
+        bg_color,
+    );
+
+    draw_text(text, x, y, font_size, text_color);
+}
+
 #[macroquad::main(window_conf)]
 async fn main() {
     let material = load_material(
@@ -65,7 +87,7 @@ async fn main() {
             let magnitude = zoom * 0.05;
 
             zoom += wheel_y.signum() * magnitude;
-            zoom = zoom.clamp(1.0, 1000.0);
+            zoom = zoom.clamp(1.0, f32::MAX);
 
             material.set_uniform("zoom", zoom);
         }
@@ -73,6 +95,8 @@ async fn main() {
         gl_use_material(&material);
         draw_rectangle(0.0, 0.0, screen_width(), screen_height(), WHITE);
         gl_use_default_material();
+
+        draw_text_with_bg(&format!("Zoom: {zoom}"), 10.0, 25.0, 30.0, WHITE, BLACK);
 
         let now = get_time();
         if now - last < target_dt {
