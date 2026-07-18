@@ -32,7 +32,7 @@ async fn main() {
         MaterialParams {
             textures: vec!["frame".to_string()],
             uniforms: vec![
-                UniformDesc::new("frame_size", UniformType::Float1),
+                UniformDesc::new("frame_size", UniformType::Int1),
                 UniformDesc::new("zoom", UniformType::Float1),
             ],
             ..Default::default()
@@ -46,7 +46,7 @@ async fn main() {
 
     texture.set_filter(FilterMode::Nearest);
     material.set_texture("frame", texture.clone());
-    material.set_uniform("frame_size", SIZE as f32);
+    material.set_uniform("frame_size", SIZE as u32);
     material.set_uniform("zoom", zoom);
 
     let chunk_size = (SIZE * SIZE).div_ceil(8);
