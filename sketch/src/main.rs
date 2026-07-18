@@ -62,8 +62,11 @@ async fn main() {
 
         let (_, wheel_y) = mouse_wheel();
         if wheel_y != 0.0 {
-            zoom += wheel_y.signum() * 0.1;
+            let magnitude = zoom * 0.05;
+
+            zoom += wheel_y.signum() * magnitude;
             zoom = zoom.clamp(1.0, 1000.0);
+
             material.set_uniform("zoom", zoom);
         }
 
