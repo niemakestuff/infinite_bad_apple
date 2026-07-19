@@ -57,6 +57,8 @@ fn add_zoom(amount: f32, zoom: &mut f32) {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    ui::display_loading().await;
+
     let mut state = SketchState {
         is_ui_win_active: true,
         is_show_zoom: false,

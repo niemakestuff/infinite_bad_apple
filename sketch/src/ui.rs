@@ -82,3 +82,15 @@ pub fn draw_ui(video_frames_len: usize, state: &mut crate::SketchState) {
         state.is_ui_win_active = false;
     }
 }
+
+pub async fn display_loading() {
+    draw_text_with_bg(
+        "Loading...",
+        30.0,
+        crate::WIN_HEIGHT as f32 - 30.0,
+        40.0,
+        WHITE,
+        BLACK,
+    );
+    next_frame().await;
+}
