@@ -4,12 +4,12 @@ use macroquad::ui::root_ui;
 
 mod ui;
 
-static VIDEO: &[u8] = include_bytes!("../../video_compress/bad_apple_compressed.bin"); // 1:1 aspect ratio
-static SIZE: usize = 65;
-static TRUE_VID_DIM: (usize, usize) = (480, 360); // The actual dimensions of the video
-static WIN_SCALE: usize = 2;
-static WIN_WIDTH: usize = TRUE_VID_DIM.0 * WIN_SCALE;
-static WIN_HEIGHT: usize = TRUE_VID_DIM.1 * WIN_SCALE;
+const VIDEO: &[u8] = include_bytes!("../../video_compress/bad_apple_compressed.bin"); // 1:1 aspect ratio
+const SIZE: usize = 65;
+const TRUE_VID_DIM: (usize, usize) = (480, 360); // The actual dimensions of the video
+const WIN_SCALE: usize = 2;
+const WIN_WIDTH: usize = TRUE_VID_DIM.0 * WIN_SCALE;
+const WIN_HEIGHT: usize = TRUE_VID_DIM.1 * WIN_SCALE;
 
 pub struct SketchState {
     pub is_ui_win_active: bool,
