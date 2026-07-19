@@ -14,6 +14,7 @@ static WIN_HEIGHT: usize = TRUE_VID_DIM.1 * WIN_SCALE;
 pub struct SketchState {
     pub is_ui_win_active: bool,
     pub is_show_zoom: bool,
+    pub is_auto_zoom: bool,
     pub is_playing: bool,
     pub is_looping: bool,
     pub current_frame: usize,
@@ -39,11 +40,27 @@ fn get_bit(bytes: &[u8], bit_index: usize) -> bool {
     (bytes[byte_index] >> bit_offset) & 1 == 1
 }
 
+fn add_zoom(amount: f32, zoom: &mut f32) {
+    let magnitude = *zoom * 0.05;
+    *zoom += amount * magnitude;
+
+    const MAX_DEPTH: u32 = 2;
+    const INT_MAX_ZOOM: u32 = (SIZE as u32).pow(MAX_DEPTH);
+    const MAX_ZOOM: f32 = INT_MAX_ZOOM as f32;
+
+    if *zoom >= MAX_ZOOM {
+        *zoom /= MAX_ZOOM;
+    } else if *zoom < 1.0 {
+        *zoom *= MAX_ZOOM;
+    }
+}
+
 #[macroquad::main(window_conf)]
 async fn main() {
     let mut state = SketchState {
         is_ui_win_active: true,
         is_show_zoom: false,
+        is_auto_zoom: false,
         is_playing: false,
         is_looping: true,
         current_frame: 0,
@@ -86,22 +103,10 @@ async fn main() {
 
         let (_, wheel_y) = mouse_wheel();
         if wheel_y != 0.0 {
-            let magnitude = state.zoom * 0.05;
-
-            state.zoom += wheel_y.signum() * magnitude;
-
-            const MAX_DEPTH: u32 = 2;
-            const INT_MAX_ZOOM: u32 = (SIZE as u32).pow(MAX_DEPTH);
-            const MAX_ZOOM: f32 = INT_MAX_ZOOM as f32;
-
-            if state.zoom >= MAX_ZOOM {
-                state.zoom /= MAX_ZOOM;
-            } else if state.zoom < 1.0 {
-                state.zoom *= MAX_ZOOM;
-            }
-
-            material.set_uniform("zoom", state.zoom);
+            add_zoom(wheel_y.signum(), &mut state.zoom);
         }
+
+        material.set_uniform("zoom", state.zoom);
 
         gl_use_material(&material);
         draw_rectangle(0.0, 0.0, screen_width(), screen_height(), WHITE);
@@ -110,6 +115,7 @@ async fn main() {
         ui::draw_ui(frames.len(), &mut state);
         take_inputs(&mut state);
 
+        // ========== FPS GATE ==========
         let now = get_time();
         if now - last < target_dt {
             next_frame().await;
@@ -130,7 +136,9 @@ async fn main() {
 
         texture.update(&image);
 
-        next_frame().await;
+        if state.is_playing && state.is_auto_zoom {
+            add_zoom(0.05, &mut state.zoom);
+        }
 
         if state.is_playing {
             state.current_frame += 1;
@@ -144,6 +152,8 @@ async fn main() {
                 state.is_playing = false;
             }
         }
+
+        next_frame().await;
     }
 }
 

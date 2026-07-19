@@ -26,7 +26,7 @@ fn draw_text_with_bg(
 pub fn draw_ui(video_frames_len: usize, state: &mut crate::SketchState) {
     const WIN_WIDTH: f32 = crate::WIN_WIDTH as f32;
     const WIN_HEIGHT: f32 = crate::WIN_HEIGHT as f32;
-    const SIZE: Vec2 = vec2(WIN_WIDTH * 0.3, WIN_HEIGHT * 0.13);
+    const SIZE: Vec2 = vec2(WIN_WIDTH * 0.3, WIN_HEIGHT * 0.16);
     const POS: Vec2 = vec2((WIN_WIDTH - SIZE.x) * 0.5, (WIN_HEIGHT - SIZE.y) * 0.5);
 
     let mut should_close_ui_win = false;
@@ -61,8 +61,9 @@ pub fn draw_ui(video_frames_len: usize, state: &mut crate::SketchState) {
                     }
                 }
 
-                ui.checkbox(hash!(), "Show Zoom", &mut state.is_show_zoom);
                 ui.checkbox(hash!(), "Loop", &mut state.is_looping);
+                ui.checkbox(hash!(), "Show Zoom", &mut state.is_show_zoom);
+                ui.checkbox(hash!(), "Auto Zoom", &mut state.is_auto_zoom);
             });
     }
 
