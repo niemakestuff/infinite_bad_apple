@@ -137,7 +137,7 @@ async fn main() {
         texture.update(&image);
 
         if state.is_playing && state.is_auto_zoom {
-            add_zoom(0.05, &mut state.zoom);
+            add_zoom(0.5, &mut state.zoom);
         }
 
         if state.is_playing {
