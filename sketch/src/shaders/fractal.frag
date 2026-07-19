@@ -32,6 +32,13 @@ vec4 get_texel(ivec2 coords) {
     return texelFetch(frame, coords, 0);
 }
 
+float log_any(float base, float x) {
+    return log2(x) / log2(base);
+}
+
 void main() {
-    frag_color = get_texel(get_coords(1));
+    float depth = log_any(float(frame_size), zoom);
+    int rec_level = int(depth) + 1;
+
+    frag_color = get_texel(get_coords(rec_level));
 }
