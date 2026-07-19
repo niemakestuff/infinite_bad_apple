@@ -92,7 +92,16 @@ async fn main() {
             let magnitude = zoom * 0.05;
 
             zoom += wheel_y.signum() * magnitude;
-            zoom = zoom.clamp(1.0, f32::MAX);
+
+            const MAX_DEPTH: u32 = 2;
+            const INT_MAX_ZOOM: u32 = (SIZE as u32).pow(MAX_DEPTH);
+            const MAX_ZOOM: f32 = INT_MAX_ZOOM as f32;
+
+            if zoom >= MAX_ZOOM {
+                zoom /= MAX_ZOOM;
+            } else if zoom < 1.0 {
+                zoom *= MAX_ZOOM;
+            }
 
             material.set_uniform("zoom", zoom);
         }
