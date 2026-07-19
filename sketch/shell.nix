@@ -4,6 +4,7 @@
 
 pkgs.mkShell {
   buildInputs = with pkgs; [
+    pkg-config
     libX11
     libXcursor
     libXrandr
