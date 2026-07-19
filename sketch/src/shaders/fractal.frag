@@ -63,6 +63,14 @@ void main() {
     int rec_level = int(depth) + 1;
 
     vec4 texel = get_texel(get_coords(rec_level));
+    vec4 transition_texel = get_texel(get_coords(rec_level + 1)); // Another level for smooth transition
 
-    frag_color = is_texel_inverted(rec_level) ? invert_texel_color(texel) : texel;
+    if (!is_texel_white(texel)) {
+        transition_texel = invert_texel_color(transition_texel);
+    }
+
+    vec4 blent_texel = mix(texel, transition_texel, fract(depth));
+    vec4 inverted_blent_texel = invert_texel_color(blent_texel);
+
+    frag_color = is_texel_inverted(rec_level) ? inverted_blent_texel : blent_texel;
 }
