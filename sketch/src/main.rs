@@ -2,6 +2,7 @@ use macroquad::miniquad::conf::{Platform, WebGLVersion};
 use macroquad::prelude::*;
 use macroquad::ui::root_ui;
 
+mod audio;
 mod ui;
 
 const VIDEO: &[u8] = include_bytes!("../../video_compress/bad_apple_compressed.bin"); // 1:1 aspect ratio
@@ -95,10 +96,13 @@ async fn main() {
 
     let chunk_size = (SIZE * SIZE).div_ceil(8);
     let frames: Vec<&[u8]> = VIDEO.chunks(chunk_size).collect();
+    let frames_len = frames.len();
 
     let target_fps = 30.0;
     let target_dt = 1.0 / target_fps;
     let mut last = get_time();
+
+    let mut audio_player = audio::AudioPlayer::new_slow(frames_len);
 
     loop {
         clear_background(BLACK);
@@ -114,7 +118,7 @@ async fn main() {
         draw_rectangle(0.0, 0.0, screen_width(), screen_height(), WHITE);
         gl_use_default_material();
 
-        ui::draw_ui(frames.len(), &mut state);
+        ui::draw_ui(frames_len, &mut state);
         take_inputs(&mut state);
 
         // ========== FPS GATE ==========
@@ -137,6 +141,7 @@ async fn main() {
         }
 
         texture.update(&image);
+        audio_player.sync_to_video(&state);
 
         if state.is_playing && state.is_auto_zoom {
             add_zoom(0.5, &mut state.zoom);
@@ -146,7 +151,7 @@ async fn main() {
             state.current_frame += 1;
         }
 
-        if state.current_frame >= frames.len() {
+        if state.current_frame >= frames_len {
             state.current_frame = 0;
 
             if !state.is_looping {
