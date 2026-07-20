@@ -2,18 +2,42 @@
 <html lang="en">
     <head>
         <title>Infinite Bad Apple</title>
+
         <meta charset="utf-8" />
         <meta
             name="viewport"
             content="width=device-width, initial-scale=1, user-scalable=yes"
         />
+
         <link
             rel="icon"
             type="image/svg+xml"
             href="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
         />
-        <link rel="stylesheet" href="style.css" />
-        <script defer src="script.js"></script>
+
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                overflow: hidden;
+                background-color: black;
+            }
+
+            #canvas {
+                width: min(100vw, 133.333vh);
+                height: min(75vw, 100vh);
+            }
+        </style>
+
+        <script>
+            window.require = () => ({});
+        </script>
+
+        <script defer src="scripts/gl.js"></script>
+        <script defer src="scripts/sketch.js"></script>
+        <script defer src="scripts/index.js"></script>
     </head>
     <body>
         <canvas id="canvas"></canvas>
