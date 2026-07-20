@@ -1,0 +1,4 @@
+scripts/gl.js           linguist-vendored=true
+
+scripts/sketch.js       linguist-generated=true
+scripts/sketch_bg.wasm  linguist-generated=true
