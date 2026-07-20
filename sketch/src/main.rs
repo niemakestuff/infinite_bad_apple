@@ -122,12 +122,21 @@ async fn main() {
         take_inputs(&mut state);
 
         // ========== FPS GATE ==========
-        let now = get_time();
-        if now - last < target_dt {
-            next_frame().await;
-            continue;
-        }
-        last += target_dt;
+        {
+            let now = get_time();
+
+            if now - last < target_dt {
+                next_frame().await;
+                continue;
+            }
+
+            last += target_dt;
+
+            // Loop was stalled, drop the backlog
+            if now - last > target_dt {
+                last = now;
+            }
+        };
 
         let frame = frames[state.current_frame];
 
