@@ -1,7 +1,8 @@
 # Infinite Bad Apple
-> **Source video:** https://youtu.be/FtutLA63Cp8
+> **Source video:** https://youtu.be/FtutLA63Cp8<br>
+> **My video:** https://youtu.be/uLgMQ9vcKIw
 
-**Please star!!** 🙏
+Please star the repo and like the video. Thanks!! 🙏
 
 ![bad_apple.gif](bad_apple.gif)
 
@@ -54,8 +55,7 @@ sed -i 's/{ initSync }, exports/{ initSync, __wbg_get_imports, __wbg_finalize_in
 **Run:**
 Just serve the project root with any HTTP server.
 
-<br><br><br><br><br><br><br><br><br><br><br><br><br>
-<br><br><br><br><br><br><br><br><br><br><br><br><br>
+---
 
 ## Story
 I really wanted a way to practice Rust.
